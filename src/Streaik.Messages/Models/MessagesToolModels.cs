@@ -63,6 +63,10 @@ public sealed class MessageToolDefinition
     [JsonPropertyName("type")]
     public string? Type { get; set; }
 
+    [JsonPropertyName("max_wait_seconds")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public int? MaxWaitSeconds { get; set; }
+
     [JsonPropertyName("allowed_domains")]
     public List<string>? AllowedDomains { get; set; }
 
