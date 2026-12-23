@@ -16,6 +16,11 @@ public sealed class MessagesResponse
     [JsonPropertyName("content")]
     public List<MessageContentBlock> Content { get; set; } = [];
 
+    // Informational output only, not a MessageParam content union.
+    [JsonPropertyName("incomplete_content")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    public JsonElement IncompleteContent { get; set; }
+
     [JsonPropertyName("diagnostics")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public MessagesDiagnostics? Diagnostics { get; set; }
@@ -100,6 +105,10 @@ public sealed class MessagesContainer
 
 public sealed class MessagesStopDetails
 {
+    [JsonPropertyName("resumption")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public MessagesResumptionStatus? Resumption { get; set; }
+
     [JsonPropertyName("category")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public string? Category { get; set; }
@@ -111,6 +120,19 @@ public sealed class MessagesStopDetails
     [JsonPropertyName("type")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public string? Type { get; set; }
+
+    [JsonExtensionData]
+    public Dictionary<string, JsonElement>? AdditionalProperties { get; set; }
+}
+
+public sealed class MessagesResumptionStatus
+{
+    [JsonPropertyName("type")]
+    public required string Type { get; set; }
+
+    [JsonPropertyName("token")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? Token { get; set; }
 
     [JsonExtensionData]
     public Dictionary<string, JsonElement>? AdditionalProperties { get; set; }

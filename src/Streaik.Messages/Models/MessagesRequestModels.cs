@@ -32,6 +32,10 @@ public sealed class MessagesRequest
     [JsonPropertyName("output_config")]
     public MessagesOutputConfig? OutputConfig { get; set; }
 
+    [JsonPropertyName("resumption")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public MessagesResumptionRequest? Resumption { get; set; }
+
     [JsonPropertyName("service_tier")]
     public string? ServiceTier { get; set; }
 
@@ -78,6 +82,19 @@ public sealed class MessagesRequest
     [JsonExtensionData]
     public Dictionary<string, JsonElement>? AdditionalProperties { get; set; }
 
+}
+
+public sealed class MessagesResumptionRequest
+{
+    [JsonPropertyName("type")]
+    public required string Type { get; set; }
+
+    [JsonPropertyName("token")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? Token { get; set; }
+
+    [JsonExtensionData]
+    public Dictionary<string, JsonElement>? AdditionalProperties { get; set; }
 }
 
 public sealed class MessageParam

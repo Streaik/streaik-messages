@@ -16,6 +16,14 @@ public sealed class MessageStreamPart
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public int? Index { get; set; }
 
+    [JsonPropertyName("replayed")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public bool? Replayed { get; set; }
+
+    [JsonPropertyName("incomplete")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public bool? Incomplete { get; set; }
+
     [JsonPropertyName("content_block")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public MessageContentBlock? ContentBlock { get; set; }
@@ -54,6 +62,15 @@ public sealed class MessageStreamDelta
     [JsonPropertyName("thinking")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public string? Thinking { get; set; }
+
+    // Undefined (absent) and null (no estimate this frame) are distinct on the wire.
+    [JsonPropertyName("estimated_tokens")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    public JsonElement EstimatedTokensWire { get; set; }
+
+    [JsonIgnore]
+    public int? EstimatedTokens => EstimatedTokensWire.ValueKind == JsonValueKind.Number
+        && EstimatedTokensWire.TryGetInt32(out var count) ? count : null;
 
     [JsonPropertyName("content")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
