@@ -69,8 +69,11 @@ public sealed class MessageStreamDelta
     public JsonElement EstimatedTokensWire { get; set; }
 
     [JsonIgnore]
-    public int? EstimatedTokens => EstimatedTokensWire.ValueKind == JsonValueKind.Number
-        && EstimatedTokensWire.TryGetInt32(out var count) ? count : null;
+    public int? EstimatedTokens
+    {
+        get => EstimatedTokensWire.ValueKind == JsonValueKind.Number && EstimatedTokensWire.TryGetInt32(out var count) ? count : null;
+        set => EstimatedTokensWire = JsonSerializer.SerializeToElement(value);
+    }
 
     [JsonPropertyName("content")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
